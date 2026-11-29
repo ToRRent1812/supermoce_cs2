@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Matrix",
                 "Możesz spowolnić czasoprzestrzeń",
-                "#2ec761",
+                HudColor.Green,
                 minCooldown: 15,
                 maxCooldown: 50,
                 cooldownStep: 5);

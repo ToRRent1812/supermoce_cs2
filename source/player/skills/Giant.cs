@@ -16,7 +16,7 @@ namespace Supermoce
             SkillUtils.RegisterMenuSkill(skillName, 
             "Olbrzym", 
             "Wybierasz wroga, którego powiększysz", 
-            "#e621d6");
+            HudColor.Pink);
         }
 
         public static void NewRound()

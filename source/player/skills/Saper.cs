@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Saper", 
             "Natychmiastowy plant i rozbrojenie z twoich rąk", 
-            "#8A2BE2", 
+            HudColor.Purple, 
             objective:1);
         }
 

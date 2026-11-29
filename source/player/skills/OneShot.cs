@@ -12,7 +12,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Jednostrzałowiec", 
             "Zabijasz jednym strzałem", 
-            "#ff5CD9");
+            HudColor.Pink);
         }
 
         public static HookResult OnPlayerTakeDamage(CCSPlayerPawn victim, CTakeDamageInfo info)

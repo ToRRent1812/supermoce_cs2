@@ -25,7 +25,7 @@ namespace Supermoce
                 skillName,
                 "Chachmęciarz",
                 "Na żądanie kradniesz broń główną i granaty losowego przeciwnika",
-                "#c7e03a",
+                HudColor.Lime,
                 minCooldown: 20,
                 maxCooldown: 50,
                 cooldownStep: 5);

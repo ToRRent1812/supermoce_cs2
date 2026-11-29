@@ -17,7 +17,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName,
             "Dostawa Bomb",
             "Wszyscy terroryści mogą podłożyć C4. Po podłożeniu reszta bomb znika.",
-            "#ffca1c",
+            HudColor.Yellow,
             teamnum: 1,
             objective: 1);
         }

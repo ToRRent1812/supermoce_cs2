@@ -12,7 +12,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Radarowiec", 
             "Widzisz wrogów na radarze", 
-            "#2effcb");
+            HudColor.Cyan);
         }
 
         public static void OnTick()

@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Rambo", 
             "Bonusowe HP w rundzie", 
-            "#009905");
+            HudColor.Green);
         }
 
         public static void EnableSkill(CCSPlayerController player)

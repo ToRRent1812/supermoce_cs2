@@ -13,7 +13,7 @@ namespace Supermoce
                 skillName,
                 "Astronauta",
                 "Masz niską grawitację",
-                "#7E10AD",
+                HudColor.Purple,
                 minValue: 25,
                 maxValue: 60,
                 step: 5,

@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName,
             "E-sportowiec",
             "Zmniejszony recoil",
-            "#429ef5");
+            HudColor.Blue);
         }
 
         public static void NewRound()

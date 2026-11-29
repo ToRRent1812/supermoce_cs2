@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Anty-Radar",
                 "Przeciwnicy grają rundę bez radaru",
-                "#f542ef");
+                HudColor.Pink);
         }
 
         public static void NewRound()

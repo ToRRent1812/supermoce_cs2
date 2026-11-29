@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName, 
                 "Assassin", 
                 "Zadajesz podwójne obrażenia w plecy", 
-                "#d9d9d9");
+                HudColor.White);
         }
 
         public static void PlayerHurt(EventPlayerHurt @event)

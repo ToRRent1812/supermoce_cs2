@@ -20,7 +20,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Szpieg", 
             "Wyglądasz jak przeciwnik", 
-            "#99140B");
+            HudColor.Red);
         }
 
         public static void NewRound()

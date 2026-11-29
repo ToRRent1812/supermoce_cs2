@@ -31,7 +31,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Kurczak", 
             "Zamieniasz się w kurczaka. NIE możesz używać broni głównej.", 
-            "#FF8B42", 
+            HudColor.Orange, 
             teamnum:1);
         }
 

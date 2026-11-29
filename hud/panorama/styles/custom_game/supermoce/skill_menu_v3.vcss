@@ -8,7 +8,7 @@
 	flow-children: right;
 	background-color: #0b0f14e6;
 	border: 1px solid #ffffff14;
-	border-left: 4px solid #FFA9DE;
+	border-left: 4px solid #FFFFFF;
 	border-radius: 4px;
 	world-blur: gaussian(3.0);
 	box-shadow: #00000088 0px 8px 24px 0px;

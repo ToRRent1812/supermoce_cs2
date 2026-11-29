@@ -7,11 +7,12 @@
 	horizontal-align: center;
 	vertical-align: bottom;
 	/* Sits above the bottom player HUD (health/armour/ammo), like PrintToCenterHtml. */
-	margin-bottom: 72px;
+	margin-bottom: 60px;
 	flow-children: right;
 	background-color: #0b0f14d9;
 	border: 1px solid #ffffff14;
-	border-left: 4px solid #FFA9DE;
+	border-left: 2px solid #FFffff;
+	border-right: 2px solid #FFffff;
 	border-radius: 4px;
 	world-blur: gaussian(2.0);
 	box-shadow: #00000066 0px 6px 18px 0px;
@@ -64,8 +65,8 @@
 {
 	width: 100%;
 	text-align: left;
-	font-family: Stratum2;
-	font-size: 13px;
+	font-family: Stratum2 Bold;
+	font-size: 14px;
 	color: #cdd8e4;
 	margin-top: 3px;
 }

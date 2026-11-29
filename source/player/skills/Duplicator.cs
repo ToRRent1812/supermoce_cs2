@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterMenuSkill(skillName, 
             "Plagiator", 
             "Kopiujesz 1 supermoc innego gracza", 
-            "#ffb73b");
+            HudColor.Orange);
         }
 
         public static void NewRound()

@@ -16,7 +16,7 @@ namespace Supermoce
                 skillName,
                  "Aimbot",
                  "Każdy twój trafiony pocisk to headshot", 
-                 "#ff0000");
+                 HudColor.Red);
         }
 
         public static HookResult OnPlayerTakeDamage(CCSPlayerPawn victim, CTakeDamageInfo info)

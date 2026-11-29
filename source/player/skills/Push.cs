@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Śmierdziel",
                 "Szansa na odsunięcie wroga po trafieniu",
-                "#1e9ab0",
+                HudColor.Green,
                 minValue: 10,
                 maxValue: 30,
                 step: 5,
@@ -63,10 +63,10 @@ namespace Supermoce
                 return;
 
             if (Instance?.Random.NextDouble() <= playerInfo.SkillChance)
-                PushEnemy(victim, attacker!.PlayerPawn.Value!.EyeAngles);
+                PushEnemy(victim, attacker!, attacker!.PlayerPawn.Value!.EyeAngles);
         }
 
-        private static void PushEnemy(CCSPlayerController player, QAngle attackerAngle)
+        private static void PushEnemy(CCSPlayerController player, CCSPlayerController attacker, QAngle attackerAngle)
         {
             if (player.PlayerPawn.Value == null || !player.PlayerPawn.Value.IsValid || player.PlayerPawn.Value.LifeState != (int)LifeState_t.LIFE_ALIVE)
                 return;
@@ -78,6 +78,7 @@ namespace Supermoce
             newVelocity.Z = player.PlayerPawn.Value.AbsVelocity.Z + 200f;
 
             player.PlayerPawn.Value.Teleport(currentPosition, currentAngles, newVelocity);
+            KillfeedOverride.Credit(player, attacker, "world", 4f);
             ToastService.Show(player, ToastKind.Slow, "ODEPCHNIĘCIE!");
         }
     }

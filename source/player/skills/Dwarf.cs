@@ -14,7 +14,7 @@ namespace Supermoce
                 skillName,
                 "Mini Majk",
                 "Jesteś malutki",
-                "#ffff00",
+                HudColor.Yellow,
                 minValue: 40,
                 maxValue: 80,
                 step: 5,

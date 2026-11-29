@@ -10,7 +10,13 @@ namespace Supermoce
     public class FireBullets : ISkill, IPassiveSkill
     {
         private const Skills skillName = Skills.FireBullets;
-        private static readonly ConcurrentDictionary<CCSPlayerPawn, int> InfectedPlayers = [];
+        private sealed class Infection
+        {
+            public int ExpiresTick;
+            public CCSPlayerController? Attacker;
+        }
+
+        private static readonly ConcurrentDictionary<CCSPlayerPawn, Infection> InfectedPlayers = [];
         private static readonly object setLock = new();
         private static readonly Color infectedColor = Color.FromArgb(255, 0, 200, 0);
         private static readonly Color normalColor = Color.FromArgb(255, 255, 255, 255);
@@ -21,7 +27,7 @@ namespace Supermoce
                 skillName,
                 "Trujące Ammo",
                 "Twoje pociski trują przeciwników",
-                "#23771c",
+                HudColor.Green,
                 minValue: 2,
                 maxValue: 7,
                 step: 1,
@@ -90,7 +96,19 @@ namespace Supermoce
             if (durationSeconds <= 0) return;
 
             bool newlyInfected = !InfectedPlayers.ContainsKey(victim.PlayerPawn.Value);
-            InfectedPlayers.AddOrUpdate(victim.PlayerPawn.Value, Server.TickCount + durationSeconds * 64, (k, v) => Server.TickCount + durationSeconds * 64);
+            InfectedPlayers.AddOrUpdate(
+                victim.PlayerPawn.Value,
+                _ => new Infection
+                {
+                    ExpiresTick = Server.TickCount + durationSeconds * 64,
+                    Attacker = attacker,
+                },
+                (_, existing) =>
+                {
+                    existing.ExpiresTick = Server.TickCount + durationSeconds * 64;
+                    existing.Attacker = attacker;
+                    return existing;
+                });
             MarkPlayerInfected(victim.PlayerPawn.Value);
 
             if (newlyInfected)
@@ -104,7 +122,7 @@ namespace Supermoce
             {
                 if (!player.PawnIsAlive) continue;
                 if (player == null || player.PlayerPawn.Value == null) continue;
-                if (InfectedPlayers.TryGetValue(player.PlayerPawn.Value, out int expiryTick))
+                if (InfectedPlayers.TryGetValue(player.PlayerPawn.Value, out var infection))
                 {
                     if (!player.IsValid || !player.PawnIsAlive)
                     {
@@ -113,7 +131,7 @@ namespace Supermoce
                         continue;
                     }
 
-                    if (Server.TickCount >= expiryTick)
+                    if (Server.TickCount >= infection.ExpiresTick)
                     {
                         if (InfectedPlayers.TryRemove(player.PlayerPawn.Value, out _))
                             ResetPlayerRenderColor(player.PlayerPawn.Value);
@@ -124,7 +142,7 @@ namespace Supermoce
                         var playerPawn = player.PlayerPawn.Value;
                         if (playerPawn == null || !playerPawn.IsValid) continue;
                         MarkPlayerInfected(playerPawn);
-                        SkillUtils.TakeHealth(playerPawn, Instance?.Random.Next(2, 6) ?? 2);
+                        SkillUtils.TakeHealth(playerPawn, Instance?.Random.Next(2, 6) ?? 2, creditTo: infection.Attacker, killfeedWeapon: "world");
                         playerPawn.EmitSound("Player.DamageBody.Onlooker", volume: 0.1f);
                         if (playerPawn.Health <= 0)
                         {

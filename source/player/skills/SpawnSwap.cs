@@ -17,7 +17,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Zamiana respów", 
             "Drużyny zamieniają się respami", 
-            "#ffe600", 
+            HudColor.Yellow, 
             teamnum:1, 
             objective:1);
         }

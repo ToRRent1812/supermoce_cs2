@@ -15,7 +15,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Muhammed", 
             "Wybuchasz po śmierci", 
-            "#F5CB42");
+            HudColor.Yellow);
         }
 
         public static void PlayerDeath(EventPlayerDeath @event)

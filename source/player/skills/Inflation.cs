@@ -16,7 +16,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Inflacja", 
             "Każdy wystrzelony pocisk CT kosztuje ich pieniądze", 
-            "#4a944a", 
+            HudColor.Green, 
             teamnum:1);
         }
 

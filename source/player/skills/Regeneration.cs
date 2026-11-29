@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Regeneracja", 
             "Pasywnie odnawiasz zdrowie", 
-            "#fff12e");
+            HudColor.Yellow);
         }
 
         public static void OnTick()

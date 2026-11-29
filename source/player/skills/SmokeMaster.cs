@@ -16,7 +16,7 @@ namespace Supermoce
                 skillName,
                 "Super Smoke",
                 "Twoje granaty dymne mają większą objętość",
-                "#ff6600");
+                HudColor.Orange);
         }
 
         public static void EnableSkill(CCSPlayerController player)

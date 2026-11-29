@@ -14,7 +14,7 @@ namespace Supermoce
     public static partial class Event
     {
         public static bool isTransmitRegistered = false;
-        public static readonly SkillInfo noneSkill = new(Skills.None, "Inwalida", "Nie posiadasz supermocy", "#FFFFFF");
+        public static readonly SkillInfo noneSkill = new(Skills.None, "Inwalida", "Nie posiadasz supermocy", HudColor.White);
         private static readonly object setLock = new();
         private static readonly HashSet<int> _botSkillAttempted = [];
         private static readonly ConcurrentDictionary<int, float> _botNextActive = [];
@@ -26,6 +26,7 @@ namespace Supermoce
             Instance?.RegisterEventHandler<EventPlayerSpawn>(PlayerSpawn);
             Instance?.RegisterEventHandler<EventRoundEnd>(RoundEnd);
             Instance?.RegisterEventHandler<EventRoundStart>(RoundStart);
+            Instance?.RegisterEventHandler<EventPlayerDeath>(PlayerDeathPre, HookMode.Pre);
             Instance?.RegisterEventHandler<EventPlayerDeath>(PlayerDeath);
             Instance?.RegisterEventHandler<EventPlayerBlind>(PlayerBlind);
             Instance?.RegisterEventHandler<EventPlayerHurt>(PlayerHurt);
@@ -233,6 +234,8 @@ namespace Supermoce
                 var player = @event.Userid;
                 if (player == null || !player.IsValid) return HookResult.Continue;
 
+                KillfeedOverride.ClearSlot(player.Slot);
+
                 var skillPlayer = SkillUtils.GetPlayerInfo(player);
                 if (skillPlayer == null) return HookResult.Continue;
 
@@ -247,7 +250,6 @@ namespace Supermoce
             var player = @event.Userid;
             if (player == null || !player.IsValid) return HookResult.Continue;
 
-            // A round start gives a fresh pawn; the spectator row and its toast belong to the old life.
             SpectatorSkillPanel.ResetForSpawn(player);
 
             lock (setLock)
@@ -266,12 +268,14 @@ namespace Supermoce
 
         private static HookResult RoundEnd(EventRoundEnd @event, GameEventInfo info)
         {
+            KillfeedOverride.ClearAll();
             SpectatorSkillPanel.OnRoundEnd();
             return HookResult.Continue;
         }
 
         private static HookResult RoundStart(EventRoundStart @event, GameEventInfo info)
         {
+            KillfeedOverride.ClearAll();
             SpectatorSkillPanel.OnRoundStart();
             lock (setLock)
             {
@@ -321,8 +325,16 @@ namespace Supermoce
             }
         }
 
+        private static HookResult PlayerDeathPre(EventPlayerDeath @event, GameEventInfo info)
+        {
+            KillfeedOverride.TryApply(@event);
+            return HookResult.Continue;
+        }
+
         private static HookResult PlayerDeath(EventPlayerDeath @event, GameEventInfo info)
         {
+            KillfeedOverride.Restore(@event);
+
             if (Instance?.SkillPlayer != null)
             {
                 var snapshot = SkillUtils.GetSkillSnapshot();
@@ -386,11 +398,7 @@ namespace Supermoce
                 if (!playerSkill.IsDrawing && SkillRegistry.HasEvent(SkillEvent.OnEntitySpawned, playerSkill.Skill))
                     SkillRegistry.Dispatch(playerSkill.Skill, SkillEvent.OnEntitySpawned, [entity]);
         }
-
-        /// <summary>
-        /// Active skills normally need an Inspect press; bots have no keyboard, so
-        /// let them cast on a coarse random cadence once the cooldown is ready.
-        /// </summary>
+        
         private static void UseBotActiveSkills()
         {
             if (SkillUtils.IsWarmup() || GameState.FreezePeriod || GameState.TeamIntroPeriod)
@@ -439,6 +447,12 @@ namespace Supermoce
             {
                 List<SkillInfo> skillList = [.. SkillData.Skills];
                 skillList.RemoveAll(s => s?.Skill == skillPlayer?.Skill || s?.Skill == skillPlayer?.SpecialSkill || s?.Skill == Skills.None);
+
+                if (player.IsBot)
+                {
+                    skillList.RemoveAll(s => s?.Skill == Skills.Noclip);
+                    skillList.RemoveAll(s => s?.Skill == Skills.FalconEye);
+                }
 
                 skillList.RemoveAll(s => 
                     (player.Team == CsTeam.Terrorist && s.TeamNumber == 2) ||  

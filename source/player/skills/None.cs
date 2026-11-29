@@ -11,7 +11,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Inwalida", 
             "Nie posiadasz supermocy", 
-            "#FFFFFF");
+            HudColor.White);
         }
     }
 }

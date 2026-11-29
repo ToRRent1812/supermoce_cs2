@@ -76,7 +76,7 @@ namespace Supermoce
         {
             Server.PrintToChatAll($"{ChatIcon(isError)} {msg}");
         }
-        public static void RegisterSkill(Skills skill, string name, string desc, string color, byte teamnum = 0, byte objective = 0)
+        public static void RegisterSkill(Skills skill, string name, string desc, HudColor color, byte teamnum = 0, byte objective = 0)
         {
             if (!SkillData.Skills.Any(s => s.Skill == skill))
             {
@@ -89,7 +89,7 @@ namespace Supermoce
             Skills skill,
             string name,
             string description,
-            string color,
+            HudColor color,
             byte teamnum = 0,
             byte objective = 0,
             int minValue = 0,
@@ -112,7 +112,7 @@ namespace Supermoce
             Skills skill,
             string name,
             string description,
-            string color,
+            HudColor color,
             byte teamnum = 0,
             byte objective = 0,
             int minCooldown = 15,
@@ -133,7 +133,7 @@ namespace Supermoce
             Skills skill,
             string name,
             string description,
-            string color,
+            HudColor color,
             byte teamnum = 0,
             byte objective = 0)
         {
@@ -212,7 +212,7 @@ namespace Supermoce
         {
             FlashbangProjectile_CreateFunc.Invoke(pos.Handle, angle.Handle, vel.Handle, vel.Handle, IntPtr.Zero, 46, teamNum);
         }
-        public static void TakeHealth(CCSPlayerPawn? pawn, int damage, bool playSound = true)
+        public static void TakeHealth(CCSPlayerPawn? pawn, int damage, bool playSound = true, CCSPlayerController? creditTo = null, string killfeedWeapon = "world")
         {
             if (pawn == null || !pawn.IsValid || pawn.LifeState != (byte)LifeState_t.LIFE_ALIVE)
                 return;
@@ -224,10 +224,13 @@ namespace Supermoce
                 pawn.EmitSound("Player.DamageBody.Onlooker", volume: 0.1f);
 
             if (pawn.Health <= 0)
+            {
+                KillfeedOverride.Credit(pawn, creditTo, killfeedWeapon);
                 Server.NextFrame(() =>
                 {
                     pawn?.CommitSuicide(false, true);
                 });
+            }
         }
         public static void AddHealth(CCSPlayerPawn? pawn, int extraHealth, int maxHealth = 100)
         {

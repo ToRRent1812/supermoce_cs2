@@ -19,7 +19,7 @@ namespace Supermoce
                 skillName,
                 "Noclip",
                 "Możesz włączyć sobie noclip na 2 sek.",
-                "#44ebd4",
+                HudColor.Cyan,
                 minCooldown: 15,
                 maxCooldown: 60,
                 cooldownStep: 5);

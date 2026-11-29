@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Cichociemny", 
             "Twoje kroki i skoki są niesłyszalne dla INNYCH graczy", 
-            "#818181");
+            HudColor.Gray);
         }
 
         public static void PlayerMakeSound(UserMessage um)

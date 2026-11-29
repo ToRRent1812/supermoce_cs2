@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterMenuSkill(skillName, 
             "Antidotum", 
             "Pozbawiasz 1 wroga supermocy", 
-            "#919191");
+            HudColor.Gray);
         }
 
         public static void NewRound()

@@ -14,7 +14,7 @@ namespace Supermoce
                 skillName,
                 "Nieśmiertelka",
                 "Chwilowo stajesz się nieśmiertelny",
-                "#e0d83a",
+                HudColor.Yellow,
                 minCooldown: 25,
                 maxCooldown: 50,
                 cooldownStep: 5);

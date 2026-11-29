@@ -17,7 +17,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Oczy kobry", 
             "Nie widzisz granatów dymnych", 
-            "#5d00ff");
+            HudColor.Purple);
         }
 
         public static void NewRound()

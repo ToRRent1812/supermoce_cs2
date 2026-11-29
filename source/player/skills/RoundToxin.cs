@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Bąk morderca",
                 "Wrogowie w twoim pobliżu otrzymują obrażenia",
-                "#8b4e4e",
+                HudColor.Brown,
                 minValue: 700,
                 maxValue: 1300,
                 step: 50,
@@ -52,7 +52,7 @@ namespace Supermoce
                     if (SkillUtils.GetDistance(ownerPawn.AbsOrigin, targetPawn.AbsOrigin) <= range)
                     {
                         int rngDamage = Instance?.Random.Next(1, 4) ?? 1;
-                        SkillUtils.TakeHealth(targetPawn, rngDamage);
+                        SkillUtils.TakeHealth(targetPawn, rngDamage, creditTo: player, killfeedWeapon: "world");
                         ToastService.Show(target, ToastKind.Poison, "SKAŻENIE!", 2f);
                     }
                 }

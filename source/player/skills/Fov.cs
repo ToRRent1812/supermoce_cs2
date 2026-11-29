@@ -8,6 +8,7 @@ namespace Supermoce
     public class Fov : ISkill, IActiveSkill
     {
         private const Skills skillName = Skills.Fov;
+        private const float EffectDuration = 9f;
 
         public static void LoadSkill()
         {
@@ -15,7 +16,7 @@ namespace Supermoce
                 skillName,
                 "Ciepłe Piwo",
                 "Możesz na kilka sekund zmienić pole widzenia losowego wroga",
-                "#1466F5",
+                HudColor.Blue,
                 minCooldown: 25,
                 maxCooldown: 50,
                 cooldownStep: 5);
@@ -91,8 +92,8 @@ namespace Supermoce
                         break;
                 }
                 Utilities.SetStateChanged(player, "CBasePlayerController", "m_iDesiredFOV");
-                ToastService.Show(player, ToastKind.Blind, "CIEPŁE PIWO!");
-                Instance?.AddTimer(9.0f, () =>
+                ToastService.Show(player, ToastKind.Blind, "CIEPŁE PIWO!", EffectDuration);
+                Instance?.AddTimer(EffectDuration, () =>
                 {
                     player.DesiredFOV = 0;
                     Utilities.SetStateChanged(player, "CBasePlayerController", "m_iDesiredFOV");

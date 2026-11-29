@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Zdrajca", 
             "Do końca rundy włączony jest friendly fire", 
-            "#ff0000");
+            HudColor.Red);
         }
 
         public static void EnableSkill(CCSPlayerController _)

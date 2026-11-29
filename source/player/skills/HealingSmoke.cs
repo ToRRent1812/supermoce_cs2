@@ -18,7 +18,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Leczący Dym", 
             "Twoje granaty dymne leczą. Granat po wypaleniu wraca do ręki", 
-            "#1fe070");
+            HudColor.Green);
         }
 
         public static void NewRound()

@@ -18,7 +18,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Pole magnetyczne", 
             "Granaty przyciągają się do wrogów (za wyjątkiem smoke)", 
-            "#ff00aa");
+            HudColor.Pink);
         }
 
         public static void NewRound()
@@ -124,7 +124,6 @@ namespace Supermoce
             if (grenade == null || !grenade.IsValid) 
                 return;
 
-            // Find the thrower
             if (grenade.OwnerEntity?.Value == null || !grenade.OwnerEntity.Value.IsValid) 
                 return;
             var pawn = grenade.OwnerEntity.Value.As<CCSPlayerPawn>();

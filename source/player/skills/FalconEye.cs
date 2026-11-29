@@ -19,7 +19,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Sokoli wzrok", 
             "Możesz włączyć kamerę z lotu ptaka", 
-            "#d1f542");
+            HudColor.Lime);
             Instance?.RegisterListener<OnServerPrecacheResources>((ResourceManifest manifest) => manifest.AddResource("models/sprays/spray_plane.vmdl"));
         }
 

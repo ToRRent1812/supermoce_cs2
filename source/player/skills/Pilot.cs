@@ -16,7 +16,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Pilot", 
             "Skocz i trzymaj klawisz rozbrajania, by latać", 
-            "#1466F5");
+            HudColor.Blue);
         }
 
         public static void NewRound()

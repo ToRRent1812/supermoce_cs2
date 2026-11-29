@@ -15,7 +15,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Ślepy knur", 
             "Przeciwnicy całą rundę grają bez celownika", 
-            "#42f5a7");
+            HudColor.Cyan);
         }
 
         public static void NewRound()

@@ -20,7 +20,7 @@ namespace Supermoce
                 skillName,
                 "Wybuchowy strzał",
                 "Szansa na zamianę trafionego pocisku w wybuch",
-                "#9c0000",
+                HudColor.Red,
                 minValue: 10,
                 maxValue: 40,
                 step: 3,
@@ -60,10 +60,27 @@ namespace Supermoce
             playerInfo.SkillChance = 1f;
         }
 
-        private static void SpawnExplosion(Vector vector)
+        private static void SpawnExplosion(Vector vector, CCSPlayerController owner)
         {
             lastTick = Server.TickCount;
+            CreditNearbyPlayers(vector, owner);
             SkillUtils.CreateHEGrenadeProjectile(vector, angle, new Vector(0, 0, 0), 0);
+        }
+
+        private static void CreditNearbyPlayers(Vector position, CCSPlayerController owner)
+        {
+            const float radius = 500f;
+
+            foreach (var player in SkillUtils.CachedPlayers)
+            {
+                if (player == null || !player.IsValid || !player.PawnIsAlive) continue;
+
+                var pawn = player.PlayerPawn?.Value;
+                if (pawn == null || !pawn.IsValid || pawn.AbsOrigin == null) continue;
+                if (SkillUtils.GetDistance(position, pawn.AbsOrigin) > radius) continue;
+
+                KillfeedOverride.Credit(player, owner, "hegrenade", 3f);
+            }
         }
 
         public static void OnEntitySpawned(CEntityInstance entity)
@@ -115,7 +132,7 @@ namespace Supermoce
                 if (wname.Contains("weapon_knife")) return HookResult.Continue;
             }
             if (Instance?.Random.NextDouble() <= playerInfo.SkillChance)
-                SpawnExplosion(info.DamagePosition);
+                SpawnExplosion(info.DamagePosition, attacker);
 
             return HookResult.Continue;
         }

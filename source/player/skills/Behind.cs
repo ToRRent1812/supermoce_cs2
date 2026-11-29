@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Przekręcenie",
                 "Szansa na obrócenie wroga po trafieniu",
-                "#00FF00",
+                HudColor.Green,
                 minValue: 10,
                 maxValue: 25,
                 step: 5,

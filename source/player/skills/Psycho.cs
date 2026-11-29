@@ -15,7 +15,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Psychopata", 
             "Każdy wystrzelony pocisk Terrorystów zadaje im 1 HP", 
-            "#a55ece", 
+            HudColor.Purple, 
             teamnum:2);
         }
 

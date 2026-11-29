@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Super Zeus", 
             "Zeus natychmiastowo się odnawia", 
-            "#fbff00");
+            HudColor.Yellow);
         }
 
         public static void EnableSkill(CCSPlayerController player)

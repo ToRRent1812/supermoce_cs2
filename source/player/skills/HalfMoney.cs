@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterMenuSkill(skillName, 
             "Skarbówka", 
             "Wybierasz gracza, któremu zabierzesz połowę kasy", 
-            "#21e65c");
+            HudColor.Green);
         }
 
         public static void NewRound()

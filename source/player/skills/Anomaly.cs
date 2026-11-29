@@ -19,7 +19,7 @@ namespace Supermoce
                 skillName,
                 "Lag Switch",
                 "Cofasz swój ruch o 4 sekundy",
-                "#a86eff",
+                HudColor.Purple,
                 minCooldown: 15,
                 maxCooldown: 30,
                 cooldownStep: 3);

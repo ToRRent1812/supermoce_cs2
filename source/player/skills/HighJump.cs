@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterPassiveSkill(skillName,
             "Wąski",
             "Wyżej skaczesz",
-            "#49b5e7",
+            HudColor.Blue,
             minValue: 20,
             maxValue: 75,
             step: 5,

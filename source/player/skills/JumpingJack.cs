@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Skakanka", 
             "Skakanie przywraca zdrowie", 
-            "#a86eff");
+            HudColor.Purple);
         }
 
         public static void PlayerJump(EventPlayerJump @event)

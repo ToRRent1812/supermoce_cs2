@@ -20,7 +20,7 @@ namespace Supermoce
             SkillUtils.RegisterMenuSkill(skillName, 
             "Fentanyl", 
             "Do końca rundy, przyciemniasz ekran 1 wroga", 
-            "#575454");
+            HudColor.Gray);
         }
 
         public static void NewRound()

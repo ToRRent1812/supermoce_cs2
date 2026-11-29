@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Szybkostrzelność",
                 "Strzelasz szybciej",
-                "#8a42f5",
+                HudColor.Purple,
                 minValue: 10,
                 maxValue: 30,
                 step: 2,

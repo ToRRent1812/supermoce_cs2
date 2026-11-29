@@ -29,7 +29,7 @@ namespace Supermoce
 
         public static void LoadSkill()
         {
-            SkillUtils.RegisterSkill(skillName, "Niewidka", "Jesteś niewidzialny i niesłyszalny ALE widać cię na radarze i grasz tylko nożem", "#FFFFFF", 1);
+            SkillUtils.RegisterSkill(skillName, "Niewidka", "Jesteś niewidzialny i niesłyszalny ALE widać cię na radarze i grasz tylko nożem", HudColor.White, 1);
         }
 
         public static void NewRound()

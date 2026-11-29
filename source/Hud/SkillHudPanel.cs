@@ -14,7 +14,7 @@ namespace Supermoce
 
         private const string Unwritten = "\u0000";
 
-        private readonly record struct HudState(Phase Phase, string Name, string Roll, string Desc, string Status, int Tone);
+        private readonly record struct HudState(Phase Phase, string Name, string Roll, string Desc, string Status, HudColor Tone);
 
         private sealed class Rendered
         {
@@ -24,7 +24,7 @@ namespace Supermoce
             public string Desc = "";
             public string Status = "";
             public bool NoStatus;
-            public int Tone = -1;
+            public HudColor? Tone;
             public bool Hidden = true;
             public float ResyncAt;
         }
@@ -38,7 +38,7 @@ namespace Supermoce
         private sealed class DrawingState
         {
             public string Name = "";
-            public int Tone;
+            public HudColor Tone;
             public float NextChange;
         }
 
@@ -114,10 +114,10 @@ namespace Supermoce
                 var player = Utilities.GetPlayerFromSlot(slot);
                 if (player != null && player.IsValid)
                 {
-                    if (rendered.Tone >= 0)
+                    if (rendered.Tone is { } tone)
                     {
-                        hud.SetClassFor(player, "SmHudName", HudPalette.ClassFor(rendered.Tone), false);
-                        hud.SetClassFor(player, HudContract.SkillHudRoot, $"bl-tone-{rendered.Tone}", false);
+                        hud.SetClassFor(player, "SmHudName", HudPalette.ClassFor(tone), false);
+                        hud.SetClassFor(player, HudContract.SkillHudRoot, HudPalette.BorderClassFor(tone), false);
                     }
                     if (rendered.Phase != Phase.Hidden)
                         hud.SetClassFor(player, HudContract.SkillHudRoot, PhaseClass(rendered.Phase), false);
@@ -133,7 +133,7 @@ namespace Supermoce
             rendered.Desc = Unwritten;
             rendered.Status = Unwritten;
             rendered.NoStatus = false;
-            rendered.Tone = -1;
+            rendered.Tone = null;
             rendered.ResyncAt = Server.CurrentTime + 0.5f;
         }
 
@@ -151,9 +151,8 @@ namespace Supermoce
             if (!GameState.FreezePeriod) return true;
 
             if (GameState.RoundStartTime <= 0f)
-                return !GameState.TeamIntroPeriod; // no reliable timer: hide the intro
+                return !GameState.TeamIntroPeriod;
 
-            // RoundStartTime is when freeze time ends, so it is in the future here.
             float remaining = GameState.RoundStartTime - Server.CurrentTime;
             return !GameState.TeamIntroPeriod && remaining <= FreezeGateSeconds;
         }
@@ -167,7 +166,6 @@ namespace Supermoce
             if (info == null)
                 return Hidden();
 
-            // The buy menu covers the HUD; hide underneath it and come back on close.
             var pawn = player.PlayerPawn?.Value;
             if (pawn != null && pawn.IsValid && pawn.IsBuyMenuOpen)
                 return Hidden();
@@ -182,7 +180,7 @@ namespace Supermoce
             {
                 var ovSkill = SkillData.Find(info.Skill);
                 return new HudState(Phase.Override, ovSkill?.Name ?? info.Skill.ToString(), "",
-                    ovSkill?.Description ?? "", ov.Status, ovSkill?.Tone ?? HudPalette.Info);
+                    ovSkill?.Description ?? "", ov.Status, ovSkill?.Color ?? HudPalette.Info);
             }
 
             var skill = SkillData.Find(info.Skill);
@@ -199,16 +197,16 @@ namespace Supermoce
                 {
                     string seconds = remaining.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
                     return new HudState(Phase.Cooling, skill.Name, "", skill.Description,
-                        $"Poczekaj {seconds} sek.", skill.Tone);
+                        $"Poczekaj {seconds} sek.", skill.Color);
                 }
 
                 return new HudState(Phase.Ready, skill.Name, "", skill.Description,
-                    "Wciśnij INSPEKT by użyć", skill.Tone);
+                    "Wciśnij INSPEKT by użyć", skill.Color);
             }
 
             bool passive = SkillData.PassiveSkillConfigs.ContainsKey(info.Skill);
             return new HudState(passive ? Phase.Passive : Phase.Ready, skill.Name,
-                passive ? info.RandomPercentage ?? "" : "", skill.Description, "", skill.Tone);
+                info.RandomPercentage ?? "", skill.Description, "", skill.Color);
         }
 
         private static HudState BuildDrawingState(CCSPlayerController player)
@@ -223,7 +221,7 @@ namespace Supermoce
                 state = new DrawingState
                 {
                     Name = skill?.Name ?? "?",
-                    Tone = skill?.Tone ?? HudPalette.Info,
+                    Tone = skill?.Color ?? HudPalette.Info,
                     NextChange = now + RollFlashInterval,
                 };
                 _drawing[slot] = state;
@@ -232,11 +230,10 @@ namespace Supermoce
             return new HudState(Phase.Drawing, state.Name, "", "Losowanie supermocy...", "", state.Tone);
         }
 
-        private static HudState Hidden() => new(Phase.Hidden, "", "", "", "", 0);
+        private static HudState Hidden() => new(Phase.Hidden, "", "", "", "", HudColor.Gray);
 
         private static void Render(CCSPlayerController player, PanelHandle hud, HudState state)
         {
-            // Never show an empty card.
             if (state.Phase != Phase.Drawing && string.IsNullOrWhiteSpace(state.Name))
             {
                 state = Hidden();
@@ -299,15 +296,13 @@ namespace Supermoce
 
             if (r.Tone != state.Tone)
             {
-                string tone = HudPalette.ClassFor(state.Tone);
-                if (r.Tone >= 0)
+                if (r.Tone is { } oldTone)
                 {
-                    string oldTone = HudPalette.ClassFor(r.Tone);
-                    hud.SetClassFor(player, "SmHudName", oldTone, false);
-                    hud.SetClassFor(player, HudContract.SkillHudRoot, $"bl-tone-{r.Tone}", false);
+                    hud.SetClassFor(player, "SmHudName", HudPalette.ClassFor(oldTone), false);
+                    hud.SetClassFor(player, HudContract.SkillHudRoot, HudPalette.BorderClassFor(oldTone), false);
                 }
-                hud.SetClassFor(player, "SmHudName", tone, true);
-                hud.SetClassFor(player, HudContract.SkillHudRoot, $"bl-tone-{state.Tone}", true);
+                hud.SetClassFor(player, "SmHudName", HudPalette.ClassFor(state.Tone), true);
+                hud.SetClassFor(player, HudContract.SkillHudRoot, HudPalette.BorderClassFor(state.Tone), true);
                 r.Tone = state.Tone;
             }
 

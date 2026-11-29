@@ -16,7 +16,7 @@ namespace Supermoce
                 skillName, 
                 "Ćpun", 
                 "Losowa ilość zastrzyków w ekwipunku", 
-                "#10c212");
+                HudColor.Green);
         }
 
         public static void NewRound()

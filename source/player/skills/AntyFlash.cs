@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName, 
                 "Anty Flesz", 
                 "Odporność na błysk. Twoje flesze działają dłużej", 
-                "#D6E6FF");
+                HudColor.White);
         }
 
         public static void PlayerBlind(EventPlayerBlind @event)

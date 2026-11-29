@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Polityk",
                 "Wybierasz sobie 1 z 3 supermocy",
-                "#7eff47");
+                HudColor.Lime);
         }
 
         public static void NewRound()

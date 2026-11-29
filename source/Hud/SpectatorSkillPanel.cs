@@ -10,7 +10,7 @@ namespace Supermoce
         {
             public int TargetSlot = -1;
             public string Text = "";
-            public int Tone = -1;
+            public HudColor? Tone;
             public bool? Toast;
             public bool Hidden = true;
             public float NextPoll;
@@ -73,7 +73,7 @@ namespace Supermoce
                     continue;
                 }
 
-                Render(player, hud, state, FormatText(info, skill, target), skill.Tone, false);
+                Render(player, hud, state, FormatText(info, skill, target), skill.Color, false);
             }
         }
 
@@ -131,7 +131,7 @@ namespace Supermoce
             _roundOver = false;
         }
 
-        private static void Render(CCSPlayerController player, PanelHandle hud, State state, string text, int tone, bool toast)
+        private static void Render(CCSPlayerController player, PanelHandle hud, State state, string text, HudColor tone, bool toast)
         {
             float now = Server.CurrentTime;
             if (!hud.IsOpenFor(player) && now >= state.NextOpen)
@@ -160,8 +160,8 @@ namespace Supermoce
 
             if (state.Tone != tone)
             {
-                if (state.Tone >= 0)
-                    hud.SetClassFor(player, "SmSpecText", HudPalette.ClassFor(state.Tone), false);
+                if (state.Tone is { } oldTone)
+                    hud.SetClassFor(player, "SmSpecText", HudPalette.ClassFor(oldTone), false);
                 hud.SetClassFor(player, "SmSpecText", HudPalette.ClassFor(tone), true);
                 state.Tone = tone;
             }

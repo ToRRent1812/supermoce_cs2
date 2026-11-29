@@ -29,7 +29,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Komandos", 
             "Potrójne obrażenia z pistoletów i noża", 
-            "#c57f30");
+            HudColor.Brown);
         }
         
         public static HookResult OnPlayerTakeDamage(CCSPlayerPawn victim, CTakeDamageInfo info)

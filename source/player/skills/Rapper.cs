@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "50 Cent", 
             "Zarabiasz dla siebie, i drużyny 50$ za każdy wystrzelony pocisk", 
-            "#3de61c");
+            HudColor.Green);
         }
 
         public static void EnableSkill(CCSPlayerController player)

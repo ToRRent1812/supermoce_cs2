@@ -65,7 +65,7 @@ namespace Supermoce
         {
             var key = (skill, player.Slot);
             if (!_skillStates.TryGetValue(key, out var state)) return 0f;
-            if (state.LastUseTime < 0f) return 0f; // sentinel: never used this round
+            if (state.LastUseTime < 0f) return 0f;
 
             return Math.Max(state.CooldownSeconds - (Server.CurrentTime - state.LastUseTime), 0f);
         }

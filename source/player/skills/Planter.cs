@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Samowolka", 
             "Możesz podłożyć bombę w dowolnym miejscu", 
-            "#7d7d7d", 
+            HudColor.Gray, 
             teamnum:1,
             objective:1);
         }

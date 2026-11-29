@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Nieskończone Ammo", 
             "Nielimitowana amunicja i granaty", 
-            "#0000FF");
+            HudColor.Blue);
         }
 
         public static void WeaponFire(EventWeaponFire @event)

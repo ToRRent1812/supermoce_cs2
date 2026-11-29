@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Długa paka", 
             "Jeżeli będziesz żywy podczas plantu, czas detonacji wyniesie 90 sek.", 
-            "#c22727", 
+            HudColor.Red, 
             teamnum:2, 
             objective:1);
         }

@@ -20,7 +20,7 @@ namespace Supermoce
                 skillName,
                 "Koło Fortuny",
                 "Dostajesz losową broń na żądanie",
-                "#e0873a",
+                HudColor.Brown,
                 minCooldown: 10,
                 maxCooldown: 25,
                 cooldownStep: 3);

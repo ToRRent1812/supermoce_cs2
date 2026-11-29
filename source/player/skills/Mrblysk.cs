@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Mr. Błysk",
                 "Możesz na żądanie upuścić flash na swoje nogi",
-                "#FFDDFF",
+                HudColor.White,
                 minCooldown: 15,
                 maxCooldown: 50,
                 cooldownStep: 5);

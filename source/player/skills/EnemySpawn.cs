@@ -16,7 +16,7 @@ namespace Supermoce
                 skillName,
                 "Podchody",
                 "Możesz przenieść się na resp wroga",
-                "#ff8c92",
+                HudColor.Red,
                 minCooldown: 15,
                 maxCooldown: 40,
                 cooldownStep: 5);

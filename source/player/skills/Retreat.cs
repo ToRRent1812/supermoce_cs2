@@ -16,7 +16,7 @@ namespace Supermoce
                 skillName,
                 "Ucieczka",
                 "Powrót na spawn",
-                "#a86eff",
+                HudColor.Purple,
                 minCooldown: 15,
                 maxCooldown: 45,
                 cooldownStep: 5);

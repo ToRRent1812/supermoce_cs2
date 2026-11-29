@@ -2,6 +2,7 @@
 using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Modules.Utils;
 using Supermoce.src.player;
+using System.Collections.Concurrent;
 using static Supermoce.Supermoce;
 
 namespace Supermoce
@@ -9,6 +10,7 @@ namespace Supermoce
     public class Replicator : ISkill, IActiveSkill
     {
         private const Skills skillName = Skills.Replicator;
+        private static readonly ConcurrentDictionary<int, int> ReplicaOwners = [];
 
         public static void LoadSkill()
         {
@@ -16,7 +18,7 @@ namespace Supermoce
                 skillName,
                 "Dmuchana Lala",
                 "Tworzysz swoją replikę, która odbija obrażenia",
-                "#a3000b",
+                HudColor.Red,
                 minCooldown: 15,
                 maxCooldown: 50,
                 cooldownStep: 5);
@@ -25,6 +27,7 @@ namespace Supermoce
         public static void NewRound()
         {
             ActiveSkillFramework.OnNewRound();
+            ReplicaOwners.Clear();
         }
 
         public static void EnableSkill(CCSPlayerController player)
@@ -39,6 +42,10 @@ namespace Supermoce
         {
             if (Instance?.IsPlayerValid(player) == false) return;
             ActiveSkillFramework.OnSkillDisabled(skillName, player);
+
+            foreach (var (replicaIndex, ownerSlot) in ReplicaOwners.ToArray())
+                if (ownerSlot == player.Slot)
+                    ReplicaOwners.TryRemove(replicaIndex, out _);
         }
 
         public static void UseSkill(CCSPlayerController player)
@@ -82,6 +89,7 @@ namespace Supermoce
             replica.CBodyComponent!.SceneNode!.Owner!.Entity!.Flags = (uint)(replica.CBodyComponent!.SceneNode!.Owner!.Entity!.Flags & ~(1 << 2));
             replica.SetModel(playerPawn!.CBodyComponent!.SceneNode!.GetSkeletonInstance().ModelState.ModelName);
             replica.Entity!.Name = replica.Globalname = $"Replica_{Server.TickCount}_{(player.Team == CsTeam.CounterTerrorist ? "CT" : "TT")}";
+            ReplicaOwners[(int)replica.Index] = player.Slot;
             replica.Teleport(pos, playerPawn.AbsRotation, null);
             replica.DispatchSpawn();
         }
@@ -97,8 +105,18 @@ namespace Supermoce
             var replica = entity.As<CPhysicsPropMultiplayer>();
             if (replica == null || !replica.IsValid) return HookResult.Continue;
             replica.EmitSound("GlassBottle.BulletImpact", volume: 1f);
+
+            CCSPlayerController? owner = ReplicaOwners.TryGetValue((int)replica.Index, out int ownerSlot)
+                ? Utilities.GetPlayerFromSlot(ownerSlot)
+                : null;
+            if (owner != null && SkillUtils.GetPlayerInfo(owner)?.Skill != skillName)
+                owner = null;
+
             if(Instance?.Random.Next(1,5) == 1)
+            {
                 replica.AcceptInput("Kill");
+                ReplicaOwners.TryRemove((int)replica.Index, out _);
+            }
 
             CCSPlayerPawn attackerPawn = new(info.Attacker.Value.Handle);
             if (attackerPawn.DesignerName != "player")
@@ -106,7 +124,7 @@ namespace Supermoce
 
             var attackerTeam = attackerPawn.TeamNum;
             var replicaTeam = replica.Globalname.EndsWith("CT") ? 3 : 2;
-            SkillUtils.TakeHealth(attackerPawn, attackerTeam != replicaTeam ? 15 : 5);
+            SkillUtils.TakeHealth(attackerPawn, attackerTeam != replicaTeam ? 15 : 5, false, owner, "world");
 
             return HookResult.Continue;
         }

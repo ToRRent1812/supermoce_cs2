@@ -18,7 +18,7 @@ namespace Supermoce
                 skillName,
                 "Burza piaskowa",
                 "Możesz na 10 sekund nałożyć efekt burzy piaskowej dla losowego wroga",
-                "#8B4513",
+                HudColor.Brown,
                 minCooldown: 25,
                 maxCooldown: 60,
                 cooldownStep: 5);

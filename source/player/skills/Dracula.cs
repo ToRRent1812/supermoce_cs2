@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Wampir",
                 "% zadanych obrażeń zamieniasz w życie",
-                "#FA050D",
+                HudColor.Red,
                 teamnum: 1,
                 minValue: 5,
                 maxValue: 30,

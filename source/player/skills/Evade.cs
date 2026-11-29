@@ -14,7 +14,7 @@ namespace Supermoce
                 skillName,
                 "CS2",
                 "Szansa na uniknięcie trafienia",
-                "#b2dd18",
+                HudColor.Lime,
                 minValue: 10,
                 maxValue: 30,
                 step: 1,

@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterMenuSkill(skillName,
             "Konfiskata",
             "Pozbawiasz wroga zapasowych magazynków do broni",
-            "#da47ff");
+            HudColor.Purple);
         }
 
         public static void NewRound()

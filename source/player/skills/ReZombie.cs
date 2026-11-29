@@ -19,7 +19,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Zombie", 
             "Po śmierci robisz błysk i odradzasz się jako zombie z nożem", 
-            "#3c922b");
+            HudColor.Green);
         }
 
         public static void EnableSkill(CCSPlayerController player)

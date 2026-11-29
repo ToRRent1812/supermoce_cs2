@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Maczeta", 
             "Natychmiastowe zabójstwo nożem", 
-            "#88a31a", 
+            HudColor.Lime, 
             teamnum:1);
         }
 

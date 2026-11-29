@@ -20,7 +20,7 @@ namespace Supermoce
                 skillName,
                 "Druga szansa",
                 "Po śmierci odradzasz się 1 raz z losową ilością zdrowia",
-                "#d41c1c",
+                HudColor.Red,
                 minValue: 10,
                 maxValue: 100,
                 step: 2,

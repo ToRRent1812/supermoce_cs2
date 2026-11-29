@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "NanoKevlar", 
             "Pasywnie odnawiasz pancerz", 
-            "#5bf4ff");
+            HudColor.Cyan);
         }
 
         public static void OnTick()

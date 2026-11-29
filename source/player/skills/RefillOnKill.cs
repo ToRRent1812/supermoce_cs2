@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Rusznikarz", 
             "Odnawiasz amunicję i zdrowie po każdym zabójstwie.", 
-            "#18dda2");
+            HudColor.Green);
         }
 
         public static void PlayerDeath(EventPlayerDeath @event)

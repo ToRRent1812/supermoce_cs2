@@ -19,7 +19,7 @@ namespace Supermoce
                 skillName,
                 "TeleWabik",
                 "Przenosisz się na miejsce, gdzie upadnie twój wabik",
-                "#5e3bfa");
+                HudColor.Purple);
         }
 
         public static void NewRound()

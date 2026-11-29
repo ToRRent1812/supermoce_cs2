@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Super Armor", 
             "Granaty nie zadają Ci obrażeń", 
-            "#a38c1a");
+            HudColor.Brown);
         }
 
         public static void PlayerHurt(EventPlayerHurt @event)

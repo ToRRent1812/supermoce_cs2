@@ -25,7 +25,7 @@ namespace Supermoce
                 skillName,
                 "Handlarz Bronią",
                 "Wszystkim graczom (w tym sobie) zmieniasz broń",
-                "#cb38d8",
+                HudColor.Purple,
                 minCooldown: 20,
                 maxCooldown: 60,
                 cooldownStep: 5);

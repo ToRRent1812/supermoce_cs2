@@ -18,7 +18,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Mina przeciwpiechotna", 
             "Twoje granaty wybuchowe działają na ruch", 
-            "#c21010", 
+            HudColor.Red, 
             teamnum:2);
         }
 

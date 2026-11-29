@@ -14,7 +14,7 @@ namespace Supermoce
                 skillName,
                 "Rozbrojenie",
                 "Szansa na wyrzucenie broni wroga po trafieniu",
-                "#FF4500",
+                HudColor.Orange,
                 minValue: 10,
                 maxValue: 30,
                 step: 1,

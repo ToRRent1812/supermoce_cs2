@@ -13,7 +13,7 @@ namespace Supermoce
                 skillName,
                 "Ulaniec",
                 "Dostajesz % mniej obrażeń",
-                "#d1430a",
+                HudColor.Red,
                 minValue: 50,
                 maxValue: 85,
                 step: 5,

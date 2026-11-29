@@ -21,7 +21,7 @@ namespace Supermoce
                 skillName,
                 "Android",
                 "Możesz stworzyć hologram idący przed siebie",
-                "#eeff00",
+                HudColor.Yellow,
                 minCooldown: 20,
                 maxCooldown: 50,
                 cooldownStep: 5);
@@ -207,7 +207,14 @@ namespace Supermoce
                     break;
                 }
             }
-            if (staleKey != null) ActiveReplicas.TryRemove(staleKey.Value, out _);
+            CCSPlayerController? owner = null;
+            if (staleKey != null)
+            {
+                owner = Utilities.GetPlayerFromSlot(staleKey.Value);
+                if (owner != null && SkillUtils.GetPlayerInfo(owner)?.Skill != skillName)
+                    owner = null;
+                ActiveReplicas.TryRemove(staleKey.Value, out _);
+            }
 
             CCSPlayerPawn attackerPawn = new(info.Attacker.Value.Handle);
             if (attackerPawn.DesignerName != "player")
@@ -215,7 +222,7 @@ namespace Supermoce
 
             var attackerTeam = attackerPawn.TeamNum;
             var replicaTeam = replica.Globalname.EndsWith("CT") ? 3 : 2;
-            SkillUtils.TakeHealth(attackerPawn, attackerTeam != replicaTeam ? 20 : 10);
+            SkillUtils.TakeHealth(attackerPawn, attackerTeam != replicaTeam ? 20 : 10, false, owner, "world");
 
             return HookResult.Continue;
         }

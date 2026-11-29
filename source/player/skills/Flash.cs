@@ -19,7 +19,7 @@ namespace Supermoce
                 skillName,
                 "Struś",
                 "Szybko biegasz",
-                "#dd1ad3",
+                HudColor.Pink,
                 minValue: 130,
                 maxValue: 250,
                 step: 10,

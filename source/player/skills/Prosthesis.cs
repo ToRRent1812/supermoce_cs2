@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Robot", 
             "Ramiona i nogi są kuloodporne", 
-            "#9c9c9c");
+            HudColor.Gray);
         }
 
         public static void PlayerHurt(EventPlayerHurt @event)

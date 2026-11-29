@@ -25,7 +25,7 @@ namespace Supermoce
                 skillName,
                 "Superman",
                 "Naciśnięcie skoku będąc w powietrzu wykonuje DASH",
-                "#42bbfc");
+                HudColor.Blue);
         }
 
         public static void NewRound()

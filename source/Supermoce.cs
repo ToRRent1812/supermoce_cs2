@@ -17,7 +17,7 @@ namespace Supermoce
         public override string ModuleName => "Supermoce";
         public override string ModuleAuthor => "D3X (dRandomSkills), Juzlus (jRandomSkills), Rabbit";
         public override string ModuleDescription => "Fork forka, który dodaje graczom supermoce";
-        public override string ModuleVersion => "3.0.0";
+        public override string ModuleVersion => "3.0.1";
 
         public override void Load(bool hotReload)
         {
@@ -81,16 +81,14 @@ namespace Supermoce
         public string? RandomPercentage { get; set; }
     }
 
-    public class SkillInfo(Skills skill, string name, string desc, string color, byte teamnum = 0, byte objective = 0)
+    public class SkillInfo(Skills skill, string name, string desc, HudColor color, byte teamnum = 0, byte objective = 0)
     {
         public Skills Skill { get; } = skill;
         public string Name { get; } = name;
         public string Description { get; } = desc;
-        public string Color { get; } = color;
+        public HudColor Color { get; } = color;
         public byte TeamNumber { get; } = teamnum; //0 - all, 1 - T, 2 - CT
         public byte Objective { get; } = objective; //0 - all, 1 - bomb, 2 - hostage
-        public int Tone { get; } = HudPalette.NearestSkillTone(color);
-
     }
 
     public static class SkillData

@@ -19,7 +19,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Jasnowidz", 
             "Widzisz wrogów przez ściany", 
-            "#5d00ff");
+            HudColor.Purple);
         }
 
         public static void CheckTransmit([CastFrom(typeof(nint))] CCheckTransmitInfoList infoList)

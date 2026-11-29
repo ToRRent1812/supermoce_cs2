@@ -20,7 +20,7 @@ namespace Supermoce
                 skillName,
                 "Feniks",
                 "% szans na odrodzenie się po śmierci z 50 HP",
-                "#d4751c",
+                HudColor.Brown,
                 minValue: 20,
                 maxValue: 50,
                 step: 1,

@@ -16,7 +16,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName,
             "Medytacja",
             "Co sekundę zadajesz większe obrażenia. Zabójstwo resetuje premię.",
-            "#35ff3f");
+            HudColor.Green);
         }
 
         public static void EnableSkill(CCSPlayerController player)
@@ -40,7 +40,7 @@ namespace Supermoce
                 _damageBonus[player] += 0.01f;
                 var playerinfo = SkillUtils.GetPlayerInfo(player);
                 if (playerinfo != null && playerinfo.Skill == skillName)
-                    playerinfo.RandomPercentage = (int)(_damageBonus[player] * 100)+"%";
+                    playerinfo.RandomPercentage = $"+{(int)(_damageBonus[player] * 100)}%";
             }
         }
 

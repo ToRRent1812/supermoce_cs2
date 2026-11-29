@@ -14,7 +14,7 @@ namespace Supermoce
             public float HideAt;
             public float NextRefresh;
             public string Signature = "";
-            public int[] Tones = new int[HudContract.TeamRows];
+            public HudColor?[] Tones = new HudColor?[HudContract.TeamRows];
         }
 
         private static readonly Dictionary<int, State> _states = [];
@@ -42,7 +42,7 @@ namespace Supermoce
             if (!_states.TryGetValue(player.Slot, out var state))
             {
                 state = new State();
-                for (int i = 0; i < state.Tones.Length; i++) state.Tones[i] = -1;
+                for (int i = 0; i < state.Tones.Length; i++) state.Tones[i] = null;
                 _states[player.Slot] = state;
             }
 
@@ -106,7 +106,7 @@ namespace Supermoce
             foreach (var state in _states.Values)
             {
                 state.Signature = "";
-                for (int i = 0; i < state.Tones.Length; i++) state.Tones[i] = -1;
+                for (int i = 0; i < state.Tones.Length; i++) state.Tones[i] = null;
             }
         }
 
@@ -136,7 +136,7 @@ namespace Supermoce
                 if (i >= teammates.Length)
                 {
                     hud.SetClassFor(player, rowId, HudContract.HiddenClass, true);
-                    ToggleTone(hud, player, i, ref state.Tones[i], -1);
+                    ToggleTone(hud, player, i, ref state.Tones[i], null);
                     continue;
                 }
 
@@ -149,17 +149,17 @@ namespace Supermoce
 
                 hud.SetVariableFor(player, $"sm_t{i}_name", info?.PlayerName ?? mate.PlayerName);
                 hud.SetVariableFor(player, $"sm_t{i}_skill", skill?.Name ?? "—");
-                ToggleTone(hud, player, i, ref state.Tones[i], skill?.Tone ?? -1);
+                ToggleTone(hud, player, i, ref state.Tones[i], skill?.Color);
             }
         }
 
-        private static void ToggleTone(PanelHandle hud, CCSPlayerController player, int row, ref int current, int tone)
+        private static void ToggleTone(PanelHandle hud, CCSPlayerController player, int row, ref HudColor? current, HudColor? tone)
         {
             if (current == tone) return;
 
             string panelId = $"SmTeamSkill{row}";
-            if (current >= 0) hud.SetClassFor(player, panelId, HudPalette.ClassFor(current), false);
-            if (tone >= 0) hud.SetClassFor(player, panelId, HudPalette.ClassFor(tone), true);
+            if (current is { } oldTone) hud.SetClassFor(player, panelId, HudPalette.ClassFor(oldTone), false);
+            if (tone is { } newTone) hud.SetClassFor(player, panelId, HudPalette.ClassFor(newTone), true);
             current = tone;
         }
     }

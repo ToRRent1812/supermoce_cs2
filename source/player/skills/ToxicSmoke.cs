@@ -11,14 +11,21 @@ namespace Supermoce
     public class ToxicSmoke : ISkill
     {
         private const Skills skillName = Skills.ToxicSmoke;
-        private static readonly ConcurrentDictionary<Vector, CsTeam> smokes = [];
+
+        private sealed class SmokeInfo
+        {
+            public CsTeam Team;
+            public CCSPlayerController Owner = null!;
+        }
+
+        private static readonly ConcurrentDictionary<Vector, SmokeInfo> smokes = [];
 
         public static void LoadSkill()
         {
             SkillUtils.RegisterSkill(skillName, 
             "Chemik", 
             "Twoje granaty dymne zadają wrogom obrażenia. Granat po wypaleniu wraca do ręki", 
-            "#507529");
+            HudColor.Green);
         }
 
         public static void NewRound()
@@ -38,7 +45,11 @@ namespace Supermoce
             if (Instance?.IsPlayerValid(player) == false) return;
             var playerInfo = SkillUtils.GetPlayerInfo(player);
             if (playerInfo?.Skill != skillName) return;
-            smokes.TryAdd(new Vector(@event.X, @event.Y, @event.Z), player.Team);
+            smokes.TryAdd(new Vector(@event.X, @event.Y, @event.Z), new SmokeInfo
+            {
+                Team = player.Team,
+                Owner = player,
+            });
 
         }
 
@@ -64,7 +75,8 @@ namespace Supermoce
             foreach (var kv in smokes)
             {
                 Vector smokePos = kv.Key;
-                CsTeam ownerTeam = kv.Value;
+                SmokeInfo smoke = kv.Value;
+                CsTeam ownerTeam = smoke.Team;
 
                 foreach (var player in Utilities.GetPlayers())
                 {
@@ -75,7 +87,7 @@ namespace Supermoce
 
                     if (SkillUtils.GetDistance(smokePos, player.PlayerPawn.Value.AbsOrigin) <= 160)
                         {
-                            SkillUtils.TakeHealth(player.PlayerPawn.Value, rngDamage);
+                            SkillUtils.TakeHealth(player.PlayerPawn.Value, rngDamage, creditTo: smoke.Owner, killfeedWeapon: "smokegrenade");
                             ToastService.Show(player, ToastKind.Poison, "GAZOWANIE!", 2f);
                         }
                 }

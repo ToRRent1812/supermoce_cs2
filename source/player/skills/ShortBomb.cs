@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Pika paka", 
             "Twoje C4 wybucha w 20 sekund.", 
-            "#4d4d4d", 
+            HudColor.Gray, 
             teamnum:1, 
             objective:1);
         }

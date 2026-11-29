@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Granat sprawiedliwości", 
             "Każdy oślepiony wróg z twojej ręki traci połowę życia", 
-            "#ff5757");
+            HudColor.Red);
         }
 
         public static void PlayerBlind(EventPlayerBlind @event)

@@ -25,7 +25,7 @@ namespace Supermoce
                 skillName,
                 "Magazynier",
                 "Stawiasz niezniszczalną paletę na żądanie",
-                "#1b04cc",
+                HudColor.Purple,
                 minCooldown: 15,
                 maxCooldown: 60,
                 cooldownStep: 5);

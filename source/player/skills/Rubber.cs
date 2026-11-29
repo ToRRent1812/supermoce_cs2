@@ -17,7 +17,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Gumowe Kule", 
             "Twoje pociski spowalniają graczy", 
-            "#8B4513");
+            HudColor.Brown);
         }
 
         public static void NewRound()

@@ -17,7 +17,7 @@ namespace Supermoce
                 skillName, 
                 "Strzał w kolano", 
                 "Wybierasz gracza, który będzie chodzić wolniej", 
-                "#e68a21");
+                HudColor.Orange);
         }
 
         public static void NewRound()

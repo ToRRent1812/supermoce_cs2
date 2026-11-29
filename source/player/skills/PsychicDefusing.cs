@@ -19,7 +19,7 @@ namespace Supermoce
             SkillUtils.RegisterPassiveSkill(skillName, 
             "Medium", 
             "Rozbrajasz bombę zdalnie", 
-            "#507529", 
+            HudColor.Green, 
             teamnum:2,
             objective:1,
             minValue:15,

@@ -20,7 +20,7 @@ namespace Supermoce
                 skillName,
                 "Bambik",
                 "Stawiasz barykadę na żądanie",
-                "#1b04cc",
+                HudColor.Purple,
                 minCooldown: 10,
                 maxCooldown: 40,
                 cooldownStep: 5);

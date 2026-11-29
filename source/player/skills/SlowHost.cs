@@ -17,7 +17,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Ciężarne hosty", 
             "Póki jesteś żywy, chodzenie z hostem jest znacznie wolniejsze.", 
-            "#fd4371", 
+            HudColor.Red, 
             teamnum:1, 
             objective:2);
         }

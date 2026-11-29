@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Podejrzane naboje",
                 "Możesz na 10 sek. włączyć losowe obrażenia na serwerze",
-                "#a8720c",
+                HudColor.Brown,
                 minCooldown: 20,
                 maxCooldown: 50,
                 cooldownStep: 5);
@@ -55,7 +55,7 @@ namespace Supermoce
 
             Randomness = true;
             foreach (var alive in SkillUtils.CachedHumans.Where(p => p.PawnIsAlive))
-                ToastService.Show(alive, ToastKind.Damage, "LOSOWE OBRAŻENIA!");
+                ToastService.Show(alive, ToastKind.Damage, "LOSOWE OBRAŻENIA!", 10.0f);
 
             Instance?.AddTimer(10.0f, () => Randomness = false);
         }

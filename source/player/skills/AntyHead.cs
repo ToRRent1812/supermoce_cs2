@@ -14,7 +14,7 @@ namespace Supermoce
                 skillName, 
                 "Twarda Bania", 
                 "Nie otrzymujesz obrażeń w głowę", 
-                "#8B4513");
+                HudColor.Brown);
         }
 
         public static void PlayerHurt(EventPlayerHurt @event)

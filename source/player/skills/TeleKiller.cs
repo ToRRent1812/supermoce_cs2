@@ -16,7 +16,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Krwiopijca", 
             "Zabijając wroga, odnawiasz w pełni zdrowie i przemieszczasz się na jego zwłoki", 
-            "#ad9b9b");
+            HudColor.Gray);
         }
 
         public static void PlayerDeath(EventPlayerDeath @event)

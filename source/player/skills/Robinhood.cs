@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterMenuSkill(skillName, 
             "Robin Chuj", 
             "Wybierasz gracza, który straci ekwipunek", 
-            "#2fe9ab");
+            HudColor.Cyan);
         }
 
         public static void NewRound()

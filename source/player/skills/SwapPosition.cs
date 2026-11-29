@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Magik",
                 "Zamieniasz się miejscem z losowym wrogiem",
-                "#1466F5",
+                HudColor.Blue,
                 minCooldown: 20,
                 maxCooldown: 50,
                 cooldownStep: 5);

@@ -17,7 +17,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Zwrot do Nadawcy", 
             "Trafienie wroga cofa go 1 raz na resp", 
-            "#a68132");
+            HudColor.Brown);
         }
 
         public static void NewRound()

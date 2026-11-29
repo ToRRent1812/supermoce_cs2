@@ -17,7 +17,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Trotylov", 
             "Twoje mołotowy wybuchają", 
-            "#e25d2d", 
+            HudColor.Orange, 
             teamnum:1);
         }
 

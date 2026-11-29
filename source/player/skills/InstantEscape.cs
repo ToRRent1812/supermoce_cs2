@@ -15,7 +15,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Owsiak", 
             "Wzięcie hosta wygrywa rundę", 
-            "#30fa7d", 
+            HudColor.Green, 
             teamnum:2, 
             objective:2);
         }

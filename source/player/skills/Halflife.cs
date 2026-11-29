@@ -12,7 +12,7 @@ namespace Supermoce
             SkillUtils.RegisterMenuSkill(skillName, 
             "Half-Life", 
             "Wybierasz gracza, który straci połowę zdrowia", 
-            "#e6b821");
+            HudColor.Orange);
         }
 
         public static void NewRound()

@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Zabójczy Flesz", 
             "Każdy oślepiony twoim granatem umiera (również ty i koledzy)", 
-            "#57bcff");
+            HudColor.Blue);
         }
 
         public static void PlayerBlind(EventPlayerBlind @event)
@@ -27,7 +27,10 @@ namespace Supermoce
             var attackerInfo = SkillUtils.GetPlayerInfo(attacker);
 
             if (attackerInfo?.Skill == skillName && playerInfo?.Skill != Skills.AntyFlash && player!.PlayerPawn.Value!.FlashDuration >= 0.5f)
-                player?.PlayerPawn?.Value?.CommitSuicide(false, true);
+            {
+                KillfeedOverride.Credit(player, attacker, "flashbang");
+                player.PlayerPawn.Value.CommitSuicide(false, true);
+            }
         }
 
         public static void EnableSkill(CCSPlayerController player)

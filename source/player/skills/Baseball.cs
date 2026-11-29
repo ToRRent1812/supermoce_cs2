@@ -18,7 +18,7 @@ namespace Supermoce
                 skillName, 
                 "Baseball", 
                 "Twoje wabiki odbijają się od ścian. Trafienie nim zabija", 
-                "#49ff67");
+                HudColor.Green);
         }
 
         public static void PlayerHurt(EventPlayerHurt @event)
@@ -33,7 +33,7 @@ namespace Supermoce
             var attackerInfo = SkillUtils.GetPlayerInfo(attacker);
             if (attackerInfo?.Skill != skillName) return;
 
-            SkillUtils.TakeHealth(victim!.PlayerPawn.Value, 999);
+            SkillUtils.TakeHealth(victim!.PlayerPawn.Value, 999, creditTo: attacker, killfeedWeapon: "decoy");
         }
 
         public static void OnEntitySpawned(CEntityInstance entity)

@@ -17,7 +17,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Paweł Jumper", 
             "Nieskończone skoki na spacji", 
-            "#FFA500");
+            HudColor.Orange);
         }
 
         public static void OnTick()

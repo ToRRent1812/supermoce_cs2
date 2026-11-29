@@ -16,7 +16,7 @@ namespace Supermoce
             SkillUtils.RegisterMenuSkill(skillName, 
             "Beznogi", 
             "Wybierasz gracza, który nie będzie mógł skakać", 
-            "#b01e5d");
+            HudColor.Pink);
         }
 
         public static void NewRound()

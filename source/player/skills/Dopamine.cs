@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Dopaminka",
                 "Możesz przyspieszyć życie na serwerze",
-                "#FA050D",
+                HudColor.Red,
                 minCooldown: 20,
                 maxCooldown: 45,
                 cooldownStep: 5);

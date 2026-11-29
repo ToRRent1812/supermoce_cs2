@@ -21,7 +21,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Zimny Wabik", 
             "Twój wabik zamraża wszystkich pobliskich graczy", 
-            "#00eaff");
+            HudColor.Cyan);
         }
 
         public static void NewRound()

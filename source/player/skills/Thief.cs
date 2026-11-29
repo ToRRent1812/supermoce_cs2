@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterMenuSkill(skillName, 
             "Złodziej", 
             "Możesz ukraść supermoc 1 wroga", 
-            "#adaec7");
+            HudColor.Gray);
         }
 
         public static void NewRound()

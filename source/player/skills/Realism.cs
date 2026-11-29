@@ -12,7 +12,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Realizm", 
             "Każda broń w twoich rękach zabija 1 strzałem w głowę", 
-            "#30c538");
+            HudColor.Green);
         }
         
         public static HookResult OnPlayerTakeDamage(CCSPlayerPawn victim, CTakeDamageInfo info)

@@ -17,7 +17,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Magneto", 
             "Odpychasz granaty wroga", 
-            "#6ea8ff");
+            HudColor.Blue);
         }
 
         public static void NewRound()

@@ -14,7 +14,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Święty Granat Ręczny", 
             "Potrójny zasięg i obrażenia z twoich granatów wybuchowych", 
-            "#ffdd00");
+            HudColor.Yellow);
         }
 
         public static void OnEntitySpawned(CEntityInstance @event)

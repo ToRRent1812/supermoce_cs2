@@ -21,7 +21,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Zadymiarz", 
             "Twoje granaty dymne działają całą rundę", 
-            "#b9b3b3");
+            HudColor.Gray);
         }
 
         public static void NewRound()

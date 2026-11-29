@@ -13,7 +13,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Semtex", 
             "Twoje granaty przyklejają się do ścian", 
-            "#fff52e");
+            HudColor.Yellow);
         }
 
         public static void OnEntitySpawned(CEntityInstance entity)

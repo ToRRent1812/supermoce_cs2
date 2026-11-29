@@ -14,7 +14,7 @@ namespace Supermoce
                 skillName,
                 "Lustro",
                 "% otrzymanych obrażeń odczuje też przeciwnik",
-                "#962631",
+                HudColor.Red,
                 minValue: 5,
                 maxValue: 20,
                 step: 1,
@@ -61,7 +61,7 @@ namespace Supermoce
             if (reflectPercent <= 0) return;
 
             int reflectedDamage = Math.Max(1, (int)Math.Round(@event.DmgHealth * reflectPercent / 100f));
-            SkillUtils.TakeHealth(attacker.PlayerPawn.Value, reflectedDamage, false);
+            SkillUtils.TakeHealth(attacker.PlayerPawn.Value, reflectedDamage, false, victim, "world");
         }
     }
 }

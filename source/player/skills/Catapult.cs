@@ -14,7 +14,7 @@ namespace Supermoce
                 skillName,
                 "Katapulta",
                 "Szansa na podrzucenie wroga po trafieniu",
-                "#FF4500",
+                HudColor.Orange,
                 minValue: 10,
                 maxValue: 25,
                 step: 1,
@@ -69,6 +69,7 @@ namespace Supermoce
                     if (victimPawn != null)
                     {
                         victimPawn.AbsVelocity.Z = 350f;
+                        KillfeedOverride.Credit(victim, attacker, "world", 4f);
                         ToastService.Show(victim, ToastKind.Teleport, "PODRZUCENIE!");
                     }
                 }

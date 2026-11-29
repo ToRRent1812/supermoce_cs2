@@ -18,7 +18,7 @@ namespace Supermoce
                 skillName,
                 "Nalot powietrzny",
                 "Twój pierwszy rzucony wabik wzywa nalot powietrzny",
-                "#ff6600");
+                HudColor.Orange);
         }
 
         public static void NewRound()

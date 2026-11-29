@@ -16,7 +16,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Komornik", 
             "Zabij wroga, by ukraść mu pieniądze", 
-            "#4c56e4");
+            HudColor.Blue);
         }
 
         public static void PlayerDeath(EventPlayerDeath @event)

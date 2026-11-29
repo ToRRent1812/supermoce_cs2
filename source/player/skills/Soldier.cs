@@ -14,7 +14,7 @@ namespace Supermoce
                 skillName,
                 "Oficer",
                 "Zadajesz więcej obrażeń",
-                "#00ba3e",
+                HudColor.Green,
                 minValue: 15,
                 maxValue: 100,
                 step: 5,

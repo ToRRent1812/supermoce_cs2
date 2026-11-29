@@ -13,7 +13,7 @@ namespace Supermoce
 
         public static void LoadSkill()
         {
-            SkillUtils.RegisterSkill(skillName, "Szybka pomoc", "Z hostem poruszasz się szybciej", "#1279ff", 2, 2);
+            SkillUtils.RegisterSkill(skillName, "Szybka pomoc", "Z hostem poruszasz się szybciej", HudColor.Blue, 2, 2);
         }
 
         public static void NewRound()

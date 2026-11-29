@@ -16,7 +16,7 @@ namespace Supermoce
             SkillUtils.RegisterSkill(skillName, 
             "Sędzia Kalosz", 
             "Rzut granatem zmienia po cichu czas rundy", 
-            "#ff462e", 
+            HudColor.Red, 
             objective:1);
         }
 

@@ -15,7 +15,7 @@ namespace Supermoce
                 skillName,
                 "Bogacz",
                 "Na początku rundy otrzymujesz wypłatę. Zabicie wroga też przyznaje bonus.",
-                "#D4AF37",
+                HudColor.Yellow,
                 minValue: 1,
                 maxValue: 10,
                 step: 1,

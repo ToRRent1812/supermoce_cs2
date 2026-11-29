@@ -14,6 +14,7 @@ namespace Supermoce
                 Bomb.Refresh();
                 SkillHudPanel.Tick();
                 ToastService.Tick();
+                KillfeedOverride.Tick();
                 SpectatorSkillPanel.Tick();
                 TeamPowersPanel.Tick();
             });
@@ -27,6 +28,7 @@ namespace Supermoce
                 Instance.GameRules = null;
             TeamPowersPanel.HideAll();
             ToastService.ClearAll();
+            KillfeedOverride.ClearAll();
             SkillMenuPanel.ClearAll();
             SpectatorSkillPanel.ClearAll();
             SkillHudPanel.ClearCache();
