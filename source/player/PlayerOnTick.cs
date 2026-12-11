@@ -26,7 +26,7 @@ namespace Supermoce
         {
             if (Instance != null)
                 Instance.GameRules = null;
-            TeamPowersPanel.HideAll();
+            TeamPowersPanel.Clear();
             ToastService.ClearAll();
             KillfeedOverride.ClearAll();
             SkillMenuPanel.ClearAll();

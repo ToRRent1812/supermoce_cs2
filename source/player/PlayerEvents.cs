@@ -239,6 +239,7 @@ namespace Supermoce
                 var skillPlayer = SkillUtils.GetPlayerInfo(player);
                 if (skillPlayer == null) return HookResult.Continue;
 
+                Instance?.SkillAction(skillPlayer.Skill.ToString(), "PlayerDisconnect", [skillPlayer.Slot]);
                 Instance?.SkillPlayer.TryRemove(skillPlayer.Slot, out _);
 
                 return HookResult.Continue;
@@ -270,6 +271,7 @@ namespace Supermoce
         {
             KillfeedOverride.ClearAll();
             SpectatorSkillPanel.OnRoundEnd();
+            TeamPowersPanel.Clear();
             return HookResult.Continue;
         }
 
@@ -277,6 +279,7 @@ namespace Supermoce
         {
             KillfeedOverride.ClearAll();
             SpectatorSkillPanel.OnRoundStart();
+            TeamPowersPanel.Clear();
             lock (setLock)
             {
                 isTransmitRegistered = false;

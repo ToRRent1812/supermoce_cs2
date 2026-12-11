@@ -209,4 +209,11 @@ public enum Skills
     Realism,
     TeleDecoy,
     Juiced,
+    BlastShot,
+    Chameleon,
+    DemonEye,
+    Inheritance,
+    Nemesis,
+    Punisher,
+    Minefield,
 }

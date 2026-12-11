@@ -165,6 +165,23 @@ namespace Supermoce
         }
         public static double GetDistance(Vector vector1, Vector vector2) =>
             Math.Sqrt(Math.Pow(vector2.X - vector1.X, 2) + Math.Pow(vector2.Y - vector1.Y, 2) + Math.Pow(vector2.Z - vector1.Z, 2));
+
+        public static void CreditExplosion(Vector position, CCSPlayerController owner, float radius,
+            string killfeedWeapon = "hegrenade", float ttl = 3f)
+        {
+            if (owner == null || !owner.IsValid) return;
+
+            foreach (var player in CachedPlayers)
+            {
+                if (player == null || !player.IsValid || !player.PawnIsAlive) continue;
+
+                var pawn = player.PlayerPawn?.Value;
+                if (pawn == null || !pawn.IsValid || pawn.AbsOrigin == null) continue;
+                if (GetDistance(position, pawn.AbsOrigin) > radius) continue;
+
+                KillfeedOverride.Credit(player, owner, killfeedWeapon, ttl);
+            }
+        }
         public static string SecondsToTimer(int totalSeconds) =>
             totalSeconds <= 0 ? "00:00" : $"{totalSeconds / 60:D2}:{totalSeconds % 60:D2}";
         public static void SafeKillEntity<T>(uint? index) where T : CBaseEntity

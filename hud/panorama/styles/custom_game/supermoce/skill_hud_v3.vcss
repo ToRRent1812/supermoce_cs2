@@ -6,8 +6,8 @@
 	height: fit-children;
 	horizontal-align: center;
 	vertical-align: bottom;
-	/* Sits above the bottom player HUD (health/armour/ammo), like PrintToCenterHtml. */
-	margin-bottom: 60px;
+	/* Low centre card; health/armour/ammo stay on the sides. */
+	margin-bottom: 36px;
 	flow-children: right;
 	background-color: #0b0f14d9;
 	border: 1px solid #ffffff14;

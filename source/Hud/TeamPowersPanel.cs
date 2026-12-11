@@ -81,22 +81,35 @@ namespace Supermoce
 
         public static void Hide(CCSPlayerController player, PanelHandle hud)
         {
+            _states.Remove(player.Slot);
+
+            if (hud.IsOpenFor(player))
+            {
+                for (int i = 0; i < HudContract.TeamRows; i++)
+                {
+                    hud.SetVariableFor(player, $"sm_t{i}_name", "");
+                    hud.SetVariableFor(player, $"sm_t{i}_skill", "");
+                }
+            }
+
             hud.SetClassFor(player, HudContract.TeamPowersRoot, HudContract.HiddenClass, true);
             hud.Close(player);
-            _states.Remove(player.Slot);
         }
 
-        public static void HideAll()
+        public static void Clear()
         {
             var hud = PanoramaBootstrap.TeamPowers;
-            if (hud == null) return;
-
-            foreach (var slot in _states.Keys.ToArray())
+            if (hud == null)
             {
-                var player = Utilities.GetPlayerFromSlot(slot);
-                if (player != null && player.IsValid) Hide(player, hud);
-                else _states.Remove(slot);
+                _states.Clear();
+                return;
             }
+
+            foreach (var player in SkillUtils.CachedHumans)
+                if (player != null && player.IsValid)
+                    Hide(player, hud);
+
+            _states.Clear();
         }
 
         public static void ClearSlot(int slot) => _states.Remove(slot);
