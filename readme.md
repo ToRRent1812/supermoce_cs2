@@ -16,7 +16,7 @@ Losowe supermoce dla graczy, przebudowane pod aktualne CS2 i CounterStrikeSharp.
 - Usunięto niepotrzebny mi system językowy oraz configi
 - Niektóre supermoce mają zmienioną nazwę lub funkcję
 - Wszystkie supermoce na przycisk mają losowy cooldown
-- Dodałem nowe moce: Komandos, Dopaminka, CS2, Trujące naboje, Ciepłe piwo, Ćpun, Komornik, Rusznikarz, Krwiopijca, Matrix, Chachmęciarz, Bąk morderca, Podejrzane naboje, Zdrajca, Szybka pomoc, Half-Life, Owsiak, Robin Hood, Chemik, Ciężarne hosty, Strzał w kolano, Skarbówka, Inflacja, NanoKevlar, Olbrzym, Zamiana respów, Psychopata, Burza piaskowa, Nalot powietrzny, Konfiskata, Super Smoke, Wąski, Mr. Błysk, Granat sprawiedliwości, Realizm, Medytacja, Telewabik
+- Dodałem nowe moce: Komandos, Dopaminka, CS2, Trujące naboje, Ciepłe piwo, Ćpun, Komornik, Rusznikarz, Krwiopijca, Matrix, Chachmęciarz, Bąk morderca, Podejrzane naboje, Zdrajca, Szybka pomoc, Half-Life, Owsiak, Robin Hood, Chemik, Ciężarne hosty, Strzał w kolano, Skarbówka, Inflacja, NanoKevlar, Olbrzym, Zamiana respów, Psychopata, Burza piaskowa, Nalot powietrzny, Konfiskata, Super Smoke, Wąski, Mr. Błysk, Granat sprawiedliwości, Realizm, Medytacja, Telewabik, Granatnik, Kameleon, Oko Saurona, Drenaż, Pole minowe, Naznaczenie, Gigakoks
 - Dodałem własny HUD Panorama przez co plugin nie gryzie się z innymi pluginami
 
 I wiele więcej, ale już zapomniałem, co się zmieniło.
