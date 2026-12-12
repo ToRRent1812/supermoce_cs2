@@ -272,6 +272,7 @@ namespace Supermoce
             designerName = (designerName, index) switch
             {
                 var (name, _) when name.Contains("bayonet") => "weapon_knife",
+                (_, 23) => "weapon_mp5sd",
                 ("weapon_m4a1", 60) => "weapon_m4a1_silencer",
                 ("weapon_hkp2000", 61) => "weapon_usp_silencer",
                 ("weapon_deagle", 64) => "weapon_revolver",

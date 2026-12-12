@@ -6,10 +6,11 @@ using static Supermoce.Supermoce;
 
 namespace Supermoce
 {
-    public class Minefield : ISkill
+    public class Minefield : ISkill, IPassiveSkill
     {
         private const Skills skillName = Skills.Minefield;
-        private const float Chance = 0.02f;
+        private const int MinChance = 1;
+        private const int MaxChance = 5;
         private const float ExplosionDamage = 200f;
         private const float ExplosionRadius = 300f;
 
@@ -17,23 +18,43 @@ namespace Supermoce
 
         public static void LoadSkill()
         {
-            SkillUtils.RegisterSkill(
+            SkillUtils.RegisterPassiveSkill(
                 skillName,
                 "Pole minowe",
-                "Wrogowie mają 2% szans że wdepną w minę na bombsite.",
-                HudColor.Brown);
+                "Wrogowie mają szansę wdepnąć w minę na bombsite.",
+                HudColor.Brown,
+                minValue: MinChance,
+                maxValue: MaxChance,
+                step: 1,
+                customValueFormatter: value => $"{value}%");
+        }
+
+        public static void NewRound()
+        {
+            PassiveSkillFramework.OnNewRound();
         }
 
         public static void EnableSkill(CCSPlayerController player)
         {
-            var info = SkillUtils.GetPlayerInfo(player);
-            if (info != null)
-                info.RandomPercentage = "2%";
+            if (Instance?.IsPlayerValid(player) == false) return;
+
+            var config = SkillUtils.GetPassiveSkillConfig(skillName);
+            if (config != null)
+                PassiveSkillFramework.OnSkillEnabled(skillName, player, config);
+        }
+
+        public static void DisableSkill(CCSPlayerController player)
+        {
+            if (Instance?.IsPlayerValid(player) == false) return;
+            PassiveSkillFramework.OnSkillDisabled(skillName, player);
         }
 
         public static void OnTick()
         {
             if (Server.TickCount % 32 != 0) return;
+
+            var config = SkillUtils.GetPassiveSkillConfig(skillName);
+            if (config == null) return;
 
             foreach (var player in SkillUtils.CachedPlayers)
             {
@@ -41,6 +62,10 @@ namespace Supermoce
 
                 var info = SkillUtils.GetPlayerInfo(player);
                 if (info?.Skill != skillName) continue;
+
+                int chancePercent = PassiveSkillFramework.GetRandomRoll(skillName, player, config);
+                if (chancePercent <= 0) continue;
+                float chance = chancePercent / 100f;
 
                 foreach (var enemy in SkillUtils.GetAliveEnemies(player))
                 {
@@ -56,7 +81,7 @@ namespace Supermoce
                                    !((PlayerFlags)pawn.Flags).HasFlag(PlayerFlags.FL_ONGROUND);
                     if (!moving && !jumping) continue;
 
-                    if ((Instance?.Random.NextDouble() ?? 1.0) > Chance) continue;
+                    if ((Instance?.Random.NextDouble() ?? 1.0) > chance) continue;
 
                     Vector position = pawn.AbsOrigin;
                     SkillUtils.CreditExplosion(position, player, ExplosionRadius);

@@ -158,7 +158,6 @@ namespace Supermoce
                 grenade.TicksAtZeroVelocity = 100;
                 grenade.Damage = ExplosionDamage;
                 grenade.DmgRadius = ExplosionRadius;
-                grenade.DetonateTime = 0;
             });
         }
 

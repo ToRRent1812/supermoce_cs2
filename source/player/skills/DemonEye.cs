@@ -10,7 +10,6 @@ namespace Supermoce
         private const Skills skillName = Skills.DemonEye;
         private const int MinDamage = 1;
         private const int MaxDamage = 10;
-        private const float SoundVolume = 0.3f;
 
         public static void LoadSkill()
         {
@@ -19,13 +18,6 @@ namespace Supermoce
                 "Oko Saurona",
                 "Zadajesz obrażenia wrogom, na których patrzysz.",
                 HudColor.Red);
-        }
-
-        public static void EnableSkill(CCSPlayerController player)
-        {
-            var info = SkillUtils.GetPlayerInfo(player);
-            if (info != null)
-                info.RandomPercentage = $"{MinDamage}-{MaxDamage} / 1s";
         }
 
         public static void DisableSkill(CCSPlayerController player)
@@ -59,8 +51,7 @@ namespace Supermoce
                     if (pawn == null || !pawn.IsValid) continue;
                     if ((pawn.EntitySpottedState.SpottedByMask[0] & mask) == 0) continue;
 
-                    SkillUtils.TakeHealth(pawn, damage, playSound: false, creditTo: player, killfeedWeapon: "world");
-                    pawn.EmitSound("Player.DamageBody.Victim", volume: SoundVolume);
+                    SkillUtils.TakeHealth(pawn, damage, creditTo: player, killfeedWeapon: "world");
                 }
             }
         }
